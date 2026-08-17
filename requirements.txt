@@ -1,0 +1,40 @@
+# ── Web framework ────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20          # OAuth2 form parsing for /auth/token
+
+# ── Data / ORM ───────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0                   # async Postgres driver (app + worker)
+psycopg2-binary==2.9.10           # sync driver used by Alembic migrations
+alembic==1.14.0
+pgvector==0.3.6                   # SQLAlchemy Vector type + operators
+
+# ── Cache / broker / queue ───────────────────────────────────────
+redis==5.2.1                      # redis.asyncio client + pub/sub
+celery==5.4.0
+
+# ── LLM ──────────────────────────────────────────────────────────
+openai==1.59.6                    # async client, gpt-4o-mini + embeddings
+
+# ── Validation / config ──────────────────────────────────────────
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# ── Auth ─────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1                     # pin: passlib 1.7.4 vs bcrypt>=4.1 compat
+
+# ── Observability ────────────────────────────────────────────────
+structlog==24.4.0
+
+# ── Streaming ────────────────────────────────────────────────────
+sse-starlette==2.2.1
+
+# ── Testing ──────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.25.2
+pytest-cov==6.0.0
+httpx==0.28.1                     # async test client (ASGITransport)
+fakeredis==2.26.2                 # in-memory Redis for hermetic tests

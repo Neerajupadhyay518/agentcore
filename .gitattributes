@@ -1,0 +1,6 @@
+# Normalise line endings to LF so shell scripts and configs work inside the
+# Linux Docker images regardless of the host OS (important for entrypoint.sh).
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.mako text eol=lf
