@@ -30,7 +30,8 @@ bcrypt==4.2.1                     # pin: passlib 1.7.4 vs bcrypt>=4.1 compat
 structlog==24.4.0
 
 # ── Streaming ────────────────────────────────────────────────────
-sse-starlette==2.2.1
+# No extra dependency: routers/stream.py emits SSE frames directly over
+# Starlette's StreamingResponse (see app/routers/stream.py::_frame).
 
 # ── Testing ──────────────────────────────────────────────────────
 pytest==8.3.4

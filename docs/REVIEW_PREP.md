@@ -98,5 +98,5 @@ curl -X POST localhost:8000/sessions -H "Authorization: Bearer $TOK" \
 | FastAPI & API Design (25%) | `routers/*` (DI, async, Pydantic v2, enriched OpenAPI), `core/errors.py` (envelope) |
 | Memory & State (20%) | `agent/memory_manager.py`, `models/memory.py` (HNSW), per-user scoping |
 | Background Execution (15%) | `tasks/agent_tasks.py` (idempotent, retry/backoff), status polling |
-| Code Quality & Tests (15%) | `tests/*` — 31 tests, LLM mocked, 83% coverage |
+| Code Quality & Tests (15%) | `tests/*` — 31 tests, LLM mocked, 82% coverage |
 | Bonus | structlog (`core/logging.py`), rate limit (`routers/runs.py`), cancel (revoke+flag), tool timeout (`tools.dispatch`), OpenAPI enrichment (every route) |

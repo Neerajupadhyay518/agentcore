@@ -1,0 +1,45 @@
+# Keep the build context small and the image reproducible.
+# Without this, `COPY . .` bakes the host .venv (~156 MB) into both images —
+# and a Windows-built venv shadowing container site-packages breaks imports.
+
+# ── Virtual envs (host-built, never valid inside the image) ──
+.venv/
+venv/
+env/
+
+# ── VCS ──
+.git/
+.gitignore
+.gitattributes
+
+# ── Python caches / build artefacts ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Tooling caches ──
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Secrets / local env (compose injects env vars directly) ──
+.env
+*.env
+!.env.example
+
+# ── IDE / OS ──
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── Local data ──
+postgres-data/
+*.sqlite3
+*.db

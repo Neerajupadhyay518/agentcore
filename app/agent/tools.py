@@ -4,8 +4,8 @@ Design goals (straight from the rubric + live-modification test):
 
 * **Adding a tool = writing one decorated function.** ``@tool`` introspects the
   function signature and docstring to build the OpenAI JSON schema — no manual
-  schema editing, ever. (See ``get_weather`` at the bottom for how trivial a
-  new tool is.)
+  schema editing, ever. (NOTES.md §3 shows a new tool added end to end; it needs
+  no dispatcher change, no schema edit, and no migration.)
 * **The dispatcher never crashes the loop.** Every tool call is wrapped in a
   timeout and a blanket ``except``; failures come back as strings the LLM can
   read and react to.

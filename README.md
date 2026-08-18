@@ -29,7 +29,7 @@ Server-Sent Events.
 - **All 5 bonus items**: structlog JSON logging, per-user rate limiting (429),
   run cancellation (Celery revoke + cooperative stop), tool timeouts, and a
   fully enriched OpenAPI/Swagger UI.
-- **31 tests, 83% coverage**, LLM mocked, real Postgres+pgvector exercised.
+- **31 tests, 82% coverage**, LLM mocked, real Postgres+pgvector exercised.
 
 ---
 

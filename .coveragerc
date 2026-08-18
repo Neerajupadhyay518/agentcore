@@ -1,0 +1,23 @@
+# Coverage measures application code only.
+#
+# Excluded:
+#   app/tests/*          — the suite itself is not the thing under test (and
+#                          pytest-cov reports test modules as 0% anyway, since
+#                          they are imported before instrumentation starts).
+#   app/db/migrations/*  — Alembic scripts are exercised by `alembic upgrade`
+#                          in docker-compose, not by the suite, which builds
+#                          the schema with create_all for speed.
+[run]
+source = app
+omit =
+    app/tests/*
+    app/db/migrations/*
+    app/*/__init__.py
+
+[report]
+show_missing = True
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    raise NotImplementedError
+    if __name__ == .__main__.:

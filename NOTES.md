@@ -159,4 +159,6 @@ directly, so swapping providers is a one-line change.
 - Happy paths **and** failure paths: unknown tool → 422, hallucinated tool
   recovery, tool timeout, max-iteration cap, idempotent re-run, session
   isolation (404), rate-limit 429, cancellation 409.
-- **31 tests, 83% line coverage** (target was 75%).
+- **31 tests, 82% line coverage** (target was 75%). Coverage measures application
+  code only — `.coveragerc` omits the suite itself and the Alembic scripts, which
+  are exercised by `alembic upgrade` in compose rather than by pytest.
